@@ -1,10 +1,16 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { fadeUp, stagger } from "../lib/anim";
+import type { ElementType, ReactNode } from "react";
+import { fadeUp, stagger } from "@/app/lib/anim";
 
-export default function AnimatedSection({
-  children, className = "", as: Tag = "section", id
-}: { children: React.ReactNode; className?: string; as?: any; id?: string; }) {
+type Props = {
+  children: ReactNode;
+  className?: string;
+  as?: ElementType;   // ✅ no 'any'
+  id?: string;
+};
+
+export default function AnimatedSection({ children, className = "", as: Tag = "section", id }: Props) {
   const prefersReduced = useReducedMotion();
   return (
     <Tag id={id} className={className}>
